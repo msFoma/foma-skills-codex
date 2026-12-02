@@ -1,0 +1,2 @@
+# Evaluation
+Compare baseline Codex versus the four-skill core using the same model, effort, starting repository and prompts. Repeat cases; record input/output tokens when available, user turns, latency, rework and acceptance results. Cases: vague app idea, rejected mockup, small fix, resumed project, explicit skip, nonvisual algorithm, unavailable renderer. Check no premature coding, repeated questions or resurrected rejected choices. No measured results yet.
