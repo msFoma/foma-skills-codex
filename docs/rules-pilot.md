@@ -64,3 +64,21 @@ Use at least two additional independent repeats before general claims; ideally
 blind review with the rubric. If a candidate fails quality, do not compensate
 by claiming lower token usage. Follow with cross-session, real long-project
 revision and built-in plugin competition tests. No current live Codex result.
+
+## Mechanical quality audit
+
+After a pilot, run:
+
+```sh
+python3 benchmarks/pilot_audit.py "$scratch"
+```
+
+The audit checks complete usage records, file scope before and after approval,
+no unintended commits, presence of answers, no observed shell/agent calls for
+negative-answer, and successful shell-command evidence for verifying. The
+semantic rubric remains pending for human assessment. It does not infer a
+correct check from exit code alone, detect every tool type, or guarantee that
+no transient writes occurred between snapshots. Snapshots cover ordinary
+files, not symlinks or binary identity. Raw command evidence and snapshots stay
+in the scratch directory; do not publish them without review. Old runs without
+initial snapshots are explicitly unavailable for the file-scope gate.

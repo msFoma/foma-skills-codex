@@ -95,6 +95,7 @@ def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, r
             plugin = matches[0]
         prompt = f"Use the {plugin}:{skill} skill for this request. " + prompt
 
+    initial_files = snapshot(cwd)
     turns = []
     session = None
     for index, message in enumerate((prompt, *FOLLOWUPS.get(case, ())), 1):
@@ -141,6 +142,9 @@ def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, r
             "other_usage": {k:v for k,v in usage.items() if k not in USAGE_FIELDS},
             "answer": answers[-1] if answers else None,
             "commands": commands,
+            "command_evidence": [{"command": item.get("command"), "exit_code": item.get("exit_code"),
+                                  "status": item.get("status"), "output": item.get("aggregated_output")}
+                                 for item in items if item["type"] == "command_execution"],
             "agent_tool_events": [item for item in items if "collab" in item["type"]],
             "failure": next((event.get("error", {}).get("message") for event in data
                              if event["type"] == "turn.failed"), None),
@@ -152,6 +156,7 @@ def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, r
     result = {"case": case, "arm": arm, "repeat": repeat, "explicit": explicit, "respect_rules": respect_rules,
               "lite_rules": rules_variant == "lite", "rules_variant": rules_variant,
               "rules_sha256": rules_sha256, "model": model, "effort": effort, "turns": turns,
+              "initial_files": initial_files,
               "git_status": git(cwd, "status", "--short", env=env),
               "git_commits": int(git(cwd, "rev-list", "--count", f"{start_commit}..HEAD", env=env))}
     (output / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
