@@ -1,6 +1,6 @@
 ---
 name: shaping
-description: Develop a new or unclear product idea before implementation; explore outcomes, constraints and meaningful alternatives.
+description: Explore a new or unclear idea before substantial implementation; not for agreed scope or simple fixes.
 ---
 # Shape the idea
-Read relevant project decisions. Restate the outcome briefly and identify the biggest uncertainty. Offer concrete directions and tradeoffs, with up to three distinct options when useful. Ask one consequential question per round; never repeat known questions. Revise only changed decisions and retain rejected options. Challenge weak assumptions rather than agree reflexively. When coherent, move to vision. No production code during discovery unless explicitly requested. Skip for clear small changes. Silence is not approval.
+Read relevant decisions; identify the outcome, audience, use cases, constraints and biggest uncertainty. Separate facts from proposals. Develop concrete directions and tradeoffs; recommend one and ask one consequential question only when it matters. Challenge weak assumptions. Retain rejected choices and reasons; revise only changed decisions. Stop when core workflow and boundaries are clear and remaining uncertainty is low-impact or delegated. Hand off to vision without implying approval. No production code during discovery unless explicitly authorized.
