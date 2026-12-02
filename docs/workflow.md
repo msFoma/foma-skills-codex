@@ -1,19 +1,34 @@
-# Workflow and token policy
+# Routing and context budget
 
-Quick: clear small fix → execute → verify. No mandatory discovery or project files.
-Standard: shaping → vision → visualizing if useful → sync → planning → executing → verifying.
-Deep: same workflow with selective independent delegation and risk-based testing.
-Research: shape question, distinguish assumptions and evidence, agree success criteria, plan experiments, verify evidence. No mandatory software build.
+Select the primary skill by current intent, not the entire project lifecycle. Load another only if the task reaches that stage. Never load all skill bodies at startup.
 
-Stage gates are semantic: skip completed stages. User can explicitly ask to execute with unresolved assumptions disclosed. No production code for a substantial ambiguous feature before agreement. Prototype code is allowed when requested and labeled.
+| Intent | Route |
+|---|---|
+| Simple question | Answer directly; no skill required |
+| Unclear idea | shaping |
+| Define and approve developed idea | vision |
+| See proposed outcome | visualizing, return to vision |
+| Save or resume decisions | sync |
+| Agreed complex change | planning then executing |
+| Clear small fix | Direct execution and proportional checks |
+| Independent parallel work | orchestrating only if justified |
+| Unexpected bug | debugging; tdd only for useful regression tests |
+| Explicit test-first work | tdd |
+| Structural improvement | refactoring |
+| Independent review | reviewing; read-only by default |
+| Completion evidence | verifying; reuse valid prior checks |
+| Commit request | committing |
+| Documentation | documenting |
+| Project setup/audit | groundwork |
+| Persistent correction | learning |
+| Cleanup | tidying |
+| External skill assessment | skill-finder |
+| Author a skill | writing-skills |
+| Improve measured skill behavior | tuning |
+| Complex presentation | communicating |
 
-Budget policy:
-- One question about the most consequential uncertainty per round; do not repeat known answers.
-- Reuse state; update only changed decisions and avoid full transcript replay.
-- Read file paths and relevant ranges rather than full repositories where possible.
-- One agent by default; up to two initially for independent tasks. This is a soft instruction, not a runtime limit.
-- Model/effort selection is advisory unless real controls exist.
-- Report evidence, not duplicated planning. Stop when acceptance checks pass.
-- Compare end-to-end usage and rework against baseline; no guaranteed savings.
+Quick skips discovery for clear small changes. Standard uses only needed discovery and delivery stages. Deep adds justified delegation. Research distinguishes hypotheses, evidence and experiments without requiring software delivery.
 
-The workflow is a skill-guided convention, not a hard runtime enforcement mechanism.
+Approval is scoped: ask once for substantive ambiguous scope; do not ask again for settled decisions. Explicit implementation requests may bypass discovery with disclosed material assumptions. If scope materially changes, seek agreement on the change only.
+
+Read targeted files, keep one compact project state when authorized, avoid duplicated reports and re-run only relevant checks. Delegation and model effort are advisory unless runtime controls support them. No claim of token savings without measurements.
