@@ -37,6 +37,12 @@ if len(names) != 21:
 for f in root.glob(".agents/skills/*/SKILL.md"):
     if f.parent.name in names:
         errors.append(f"Duplicate local skill: {f.relative_to(root)}")
+for name in ("installation.md", "workflow.md", "evaluation.md", "test-cases.md",
+             "compatibility.md", "decisions.md"):
+    if not (root / "docs" / name).is_file():
+        errors.append(f"Missing docs/{name}")
+if total > 3000:
+    errors.append(f"Description budget exceeded: {total} characters (limit 3000)")
 manifests = []
 for path in ("plugin.json", ".codex-plugin/plugin.json"):
     try:

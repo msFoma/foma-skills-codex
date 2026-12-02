@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "foma-skills-codex",
-  "version": "0.3.0",
+  "version": "0.4.0-beta",
   "description": "Vision-first development, compact context and adaptive communication.",
   "repository": "https://github.com/msFoma/foma-skills-codex"
 }
