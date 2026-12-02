@@ -1,6 +1,6 @@
 {
   "name": "foma-skills-codex",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Vision-first development with compact context and selective delegation.",
   "repository": "https://github.com/msFoma/foma-skills-codex",
   "skills": "./skills/",
