@@ -1,8 +1,7 @@
 ---
 name: planning
-description: Plan a substantial agreed feature or complex change as the smallest verifiable sequence of work.
+description: Plan execution of an agreed complex change; not brainstorming, visual design or a small direct fix.
 ---
-# Plan only as much as needed
-Use approved vision and acceptance checks; do not reopen settled choices. If a substantial feature lacks approval, return to shaping or vision rather than implementing. For a small clear fix, state the next step and proceed.
-Inspect relevant entry points, existing conventions, and tests; avoid scanning unrelated files. Identify dependencies and uncertainty. Prefer existing abstractions and the smallest reversible change.
-Make a short ordered plan: outcome, affected components, independent work if any, checks, stop conditions. Record decisions only once in project state. Do not prescribe models or tools unavailable in the active runtime. If a decision materially changes the approved vision, present the tradeoff and obtain approval.
+# Plan proportionately
+Use approved scope, or an explicit execution request with material assumptions disclosed. Do not reopen settled choices. If consequential scope is ambiguous and no execution override exists, use vision or shaping as appropriate.
+Inspect relevant entry points, conventions and tests. Prefer existing abstractions and reversible changes. Produce only an ordered set of work slices, dependencies, checks and stop conditions. Record decisions once; do not duplicate state in the plan. Consult orchestrating only when independent tasks justify it. Ask before changing agreed scope.
