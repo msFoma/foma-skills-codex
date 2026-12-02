@@ -44,11 +44,15 @@ for path in ("plugin.json", ".codex-plugin/plugin.json"):
     except (OSError, ValueError) as exc:
         errors.append(f"{path}: {exc}")
 if len(manifests) == 2:
+    portable, codex = manifests
+    if portable.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json":
+        errors.append("Unexpected portable manifest schema")
+    if codex.get("skills") != "./skills/":
+        errors.append("Codex manifest must point to the canonical skills directory")
     for key in ("name", "version"):
         if manifests[0].get(key) != manifests[1].get(key):
             errors.append(f"Manifest mismatch: {key}")
 print(f"Skills: {len(names)}; description characters: {total}")
-print("Approximate description tokens (chars/4, NOT measured):", round(total / 4))
 for err in errors:
     print("ERROR:", err)
 raise SystemExit(bool(errors))

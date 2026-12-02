@@ -1,6 +1,6 @@
 ---
 name: orchestrating
-description: Decide whether to delegate independent complex tasks to available subagents and coordinate their results efficiently.
+description: Coordinate justified independent subagent assignments and synthesize their results. Use this skill alone for coordination.
 ---
 # Delegate selectively
 Default to one agent. Use subagents only for independent investigations, isolated implementation areas or an independent review when its value exceeds coordination cost. If the runtime cannot spawn agents, perform the work sequentially and say so if material.
