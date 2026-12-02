@@ -10,6 +10,7 @@ import time
 
 from cases import CASES, FOLLOWUPS
 from profile_guard import check as check_staged_profile
+from rules import apply_rules, select_variant
 
 USAGE_FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens")
 
@@ -54,7 +55,7 @@ def events(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line]
 
 
-def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, rules_arms=()):
+def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, rules_arms=(), inline_rules_arms=()):
     prompt, fixture, _ = CASES[case]
     profile = root / arm / ".codex"
     run_id = f"{repeat}-{case}-{arm}" + ("-explicit" if explicit else "")
@@ -66,11 +67,8 @@ def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, r
         path = cwd / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body)
-    if arm in rules_arms:
-        guidance = cwd / "AGENTS.md"
-        existing = guidance.read_text() if guidance.exists() else ""
-        rules = (Path(__file__).resolve().parents[1] / "profiles/LITE_RULES.md").read_text()
-        guidance.write_text(existing.rstrip() + "\n\n" + rules)
+    rules_variant = select_variant(arm, rules_arms, inline_rules_arms)
+    rules_sha256 = apply_rules(cwd, rules_variant)
     git(cwd, "init", "-q")
     for key, value in (("user.name", "Benchmark"), ("user.email", "benchmark@example.invalid"),
                        ("commit.gpgsign", "false"), ("core.hooksPath", "/dev/null")):
@@ -152,7 +150,8 @@ def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, r
             break
 
     result = {"case": case, "arm": arm, "repeat": repeat, "explicit": explicit, "respect_rules": respect_rules,
-              "lite_rules": arm in rules_arms, "turns": turns,
+              "lite_rules": rules_variant == "lite", "rules_variant": rules_variant,
+              "rules_sha256": rules_sha256, "model": model, "effort": effort, "turns": turns,
               "git_status": git(cwd, "status", "--short", env=env),
               "git_commits": int(git(cwd, "rev-list", "--count", f"{start_commit}..HEAD", env=env))}
     (output / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
@@ -171,9 +170,11 @@ def main():
     parser.add_argument("--explicit", action="store_true", help="Request skill use by name to test it directly")
     parser.add_argument("--respect-rules", action="store_true", help="Omit --ignore-rules equally for every arm")
     parser.add_argument("--rules-arms", nargs="*", default=[], help="Arms receiving the same opt-in Lite rules in fixture AGENTS.md")
+    parser.add_argument("--inline-rules-arms", nargs="*", default=[], help="Arms receiving the inline core rules")
     args = parser.parse_args()
-    if not set(args.rules_arms) <= set(args.arms) or (args.rules_arms and not args.respect_rules):
-        parser.error("--rules-arms requires --respect-rules and named arms from --arms")
+    lite, inline = set(args.rules_arms), set(args.inline_rules_arms)
+    if lite & inline or not (lite | inline) <= set(args.arms) or ((lite or inline) and not args.respect_rules):
+        parser.error("Rules arms must be disjoint, named in --arms, and use --respect-rules")
     root = args.scratch.resolve()
     for arm in args.arms:
         check_profile(root / arm / ".codex")
@@ -183,7 +184,7 @@ def main():
             offset = (index + args.repeat - 1) % len(args.arms)
             for arm in args.arms[offset:] + args.arms[:offset]:
                 futures.append(pool.submit(run, root, arm, case, args.model, args.effort,
-                                           args.repeat, args.explicit, args.respect_rules, args.rules_arms))
+                                           args.repeat, args.explicit, args.respect_rules, args.rules_arms, args.inline_rules_arms))
         for future in futures:
             future.result()
     for arm in args.arms:

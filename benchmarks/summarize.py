@@ -67,6 +67,9 @@ def evidence(result_path, names, profiles):
         **{key: run[key] for key in ("arm", "case", "repeat", "explicit")},
         "respect_rules": run.get("respect_rules", False),
         "lite_rules": run.get("lite_rules", False),
+        "rules_variant": run.get("rules_variant"),
+        "rules_sha256": run.get("rules_sha256"),
+        "model": run.get("model"), "effort": run.get("effort"),
         "complete": len(attempts) == 1 + len(FOLLOWUPS.get(run["case"], ()))
         and all(turn["exit_code"] == 0 and turn["input_tokens"] is not None for turn in attempts),
         "observed_skill_reads": sorted(reads),
