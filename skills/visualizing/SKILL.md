@@ -1,6 +1,6 @@
 ---
 name: visualizing
-description: Show concepts, mockups, flows or representative outputs before implementation so the user can assess the intended result.
+description: Demonstrate an unconfirmed design or outcome with mockups, flows or examples; not ordinary formatting of an answer.
 ---
 # Make the vision observable
-Choose the least costly medium that resolves the uncertainty: sketch, diagram, wireframe, static prototype or example. Use rendering tools only if available; never claim an unrendered visual was rendered. Show up to three genuinely different alternatives when useful. Preserve agreed constraints and explain tradeoffs. Inspect relevant existing UI before revising. Label prototypes as non-production. Ask which direction works and what needs changing. Iterate only on changed parts. Return agreed decisions to vision or sync.
+Choose the cheapest medium that genuinely demonstrates the disputed outcome: sketch, diagram, wireframe, static prototype or realistic example. Use rendering tools only if available; state what is illustrative or unrendered. For design alternatives, show distinct directions rather than cosmetic variations; preserve constraints. Inspect relevant existing UI for revisions. Ask for feedback only on unresolved design decisions and revise the changed parts. Label prototype code non-production. Return the selected direction and remaining uncertainty to vision; do not request duplicate final scope approval.
