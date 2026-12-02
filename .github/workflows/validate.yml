@@ -11,3 +11,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/validate.py
       - run: python3 scripts/test_install.py
+      - run: python3 benchmarks/analyze.py benchmarks/results/2026-12-02.json --check

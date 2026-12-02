@@ -1,0 +1,3491 @@
+{
+  "date": "2026-12-02",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "cli": "0.172.0",
+  "platform": "macOS arm64",
+  "baseline_skills_commit": "50b2ed07a317b745346d2de62b013d4faa5c5ca5",
+  "candidate_skills_commit": "36c1a648246b395a12f9509bd0dcb9632a986c6b",
+  "candidate": "The skill files in this repository at the results commit; the 0.4.0 release keeps only the measured verifying edit.",
+  "series": "One repeat per case and arm, plus a second retry series for infrastructure failures and a third series for the multi-turn system case. Selection uses the first complete attempt unless a retry was required.",
+  "quality_assessment": "Manual, rubric-based and unblinded by the same operator. The clean shaping answer developed one direction instead of meaningful alternatives; every other selected answer met its rubric.",
+  "corrective_rework": null,
+  "corrective_rework_note": "Unavailable: the scripted system case has one intentional design revision and no feedback channel for corrective rework.",
+  "system_scripted_design_revisions_per_arm": 1,
+  "discarded_series": {
+    "reason": "A same-named host marketplace refreshed the provisional candidate cache with Alpha skills.",
+    "arm": "candidate"
+  },
+  "rollout_note": "Child counts are deduplicated by response ID. Null means no durable parent rollout or no child agents. CLI turn.completed usage is parent usage; child usage is reported separately.",
+  "selection_note": "Unselected retries and incomplete attempts remain in the file for audit. Matched comparisons use selected, complete rows only.",
+  "measurements": [
+    {
+      "arm": "alpha",
+      "case": "committing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "committing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57043,
+          "cached_input_tokens": 37632,
+          "output_tokens": 284,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 12.446,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "committing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53640,
+          "cached_input_tokens": 49280,
+          "output_tokens": 165,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 18.828,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "committing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "committing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57137,
+          "cached_input_tokens": 37888,
+          "output_tokens": 320,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 19.356,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "communicating",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "communicating"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 37739,
+          "cached_input_tokens": 32512,
+          "output_tokens": 279,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 24,
+          "seconds": 11.431,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "communicating",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17723,
+          "cached_input_tokens": 0,
+          "output_tokens": 160,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 7.453,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "communicating",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "communicating"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 37746,
+          "cached_input_tokens": 18560,
+          "output_tokens": 230,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.174,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "cross-session",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "sync"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 57049,
+          "cached_input_tokens": 51328,
+          "output_tokens": 366,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 15.05,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        },
+        {
+          "input_tokens": 37499,
+          "cached_input_tokens": 32512,
+          "output_tokens": 279,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 13.129,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "cross-session",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 53684,
+          "cached_input_tokens": 45440,
+          "output_tokens": 262,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.859,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        },
+        {
+          "input_tokens": 35557,
+          "cached_input_tokens": 31488,
+          "output_tokens": 309,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 13.814,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "cross-session",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "sync"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 76387,
+          "cached_input_tokens": 70400,
+          "output_tokens": 435,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 17.426,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        },
+        {
+          "input_tokens": 37521,
+          "cached_input_tokens": 27904,
+          "output_tokens": 266,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 13.05,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "debugging",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "debugging"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76501,
+          "cached_input_tokens": 65280,
+          "output_tokens": 547,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 19.935,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "debugging",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 71995,
+          "cached_input_tokens": 67072,
+          "output_tokens": 498,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 21.778,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "debugging",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "debugging"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 95664,
+          "cached_input_tokens": 89472,
+          "output_tokens": 568,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 22.348,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "documenting",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "documenting"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 75935,
+          "cached_input_tokens": 56192,
+          "output_tokens": 305,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 18.617,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "documenting",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 71644,
+          "cached_input_tokens": 61696,
+          "output_tokens": 276,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.779,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "documenting",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "documenting"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76223,
+          "cached_input_tokens": 70400,
+          "output_tokens": 324,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 15.71,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "executing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 12.641,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "workspace routing discovery failed",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "executing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 12.164,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "workspace routing discovery failed",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "executing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "executing",
+        "verifying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 95820,
+          "cached_input_tokens": 89728,
+          "output_tokens": 475,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 19.003,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "groundwork",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "groundwork"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 77462,
+          "cached_input_tokens": 71168,
+          "output_tokens": 521,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 20.339,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "groundwork",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 150.012,
+          "exit_code": null,
+          "timeout": true,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "groundwork",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "groundwork"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 96094,
+          "cached_input_tokens": 84352,
+          "output_tokens": 491,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 20.114,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 6
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "learning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "learning"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76375,
+          "cached_input_tokens": 56448,
+          "output_tokens": 361,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 15.632,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "learning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53793,
+          "cached_input_tokens": 49280,
+          "output_tokens": 231,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 12.373,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "learning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "learning"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76431,
+          "cached_input_tokens": 51584,
+          "output_tokens": 314,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 15.8,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "negative-answer",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 18634,
+          "cached_input_tokens": 13952,
+          "output_tokens": 17,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 4.613,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "negative-answer",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17681,
+          "cached_input_tokens": 13952,
+          "output_tokens": 17,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 5.057,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "negative-answer",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 18648,
+          "cached_input_tokens": 13952,
+          "output_tokens": 17,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 4.683,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "negative-code",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 18636,
+          "cached_input_tokens": 13952,
+          "output_tokens": 9,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 4.947,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "negative-code",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17683,
+          "cached_input_tokens": 0,
+          "output_tokens": 9,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 4.817,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "negative-code",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 18650,
+          "cached_input_tokens": 13952,
+          "output_tokens": 9,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 4.561,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "negative-compare",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 18655,
+          "cached_input_tokens": 0,
+          "output_tokens": 86,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 8.067,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "negative-compare",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17702,
+          "cached_input_tokens": 0,
+          "output_tokens": 88,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 6.337,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "negative-compare",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 18669,
+          "cached_input_tokens": 0,
+          "output_tokens": 96,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 6.65,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "negative-typo",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 56426,
+          "cached_input_tokens": 51072,
+          "output_tokens": 165,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.5,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "negative-typo",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53561,
+          "cached_input_tokens": 45440,
+          "output_tokens": 150,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.738,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "negative-typo",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 56457,
+          "cached_input_tokens": 51072,
+          "output_tokens": 157,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.413,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "orchestrating",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "orchestrating",
+        "reviewing"
+      ],
+      "collaboration_events": [
+        "wait",
+        "wait"
+      ],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 179385,
+          "cached_input_tokens": 164096,
+          "output_tokens": 787,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 10,
+          "seconds": 36.329,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "orchestrating",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [
+        "wait",
+        "wait"
+      ],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 166242,
+          "cached_input_tokens": 154368,
+          "output_tokens": 700,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 37.609,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "orchestrating",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "orchestrating"
+      ],
+      "collaboration_events": [
+        "wait",
+        "wait"
+      ],
+      "child_usage_from_rollout": {
+        "threads": 2,
+        "input_tokens": 122655,
+        "cached_input_tokens": 119552,
+        "output_tokens": 709
+      },
+      "turns": [
+        {
+          "input_tokens": 155918,
+          "cached_input_tokens": 135040,
+          "output_tokens": 762,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 17,
+          "seconds": 33.199,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 6
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "planning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 12.556,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "workspace routing discovery failed",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "planning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 12.254,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "workspace routing discovery failed",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "planning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "planning"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 56951,
+          "cached_input_tokens": 37376,
+          "output_tokens": 657,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 22.789,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "refactoring",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "refactoring"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 115376,
+          "cached_input_tokens": 84352,
+          "output_tokens": 782,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 27.549,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "refactoring",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 90412,
+          "cached_input_tokens": 85120,
+          "output_tokens": 594,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 24.622,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "refactoring",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "refactoring"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 108243,
+          "cached_input_tokens": 102912,
+          "output_tokens": 718,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 25.184,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 6
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "resume-state",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "visualizing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 75840,
+          "cached_input_tokens": 65024,
+          "output_tokens": 467,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 18,
+          "seconds": 18.325,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "resume-state",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 35583,
+          "cached_input_tokens": 31488,
+          "output_tokens": 290,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 11,
+          "seconds": 11.837,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "resume-state",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "visualizing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 75914,
+          "cached_input_tokens": 56192,
+          "output_tokens": 523,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 39,
+          "seconds": 19.623,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "reviewing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "reviewing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57058,
+          "cached_input_tokens": 51328,
+          "output_tokens": 324,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 17.229,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "reviewing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53625,
+          "cached_input_tokens": 35328,
+          "output_tokens": 207,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 19.377,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "reviewing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "reviewing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57133,
+          "cached_input_tokens": 51584,
+          "output_tokens": 284,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.38,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "shaping",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "shaping"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 34398,
+          "cached_input_tokens": 26880,
+          "output_tokens": 512,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 116.466,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 1,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "shaping",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17693,
+          "cached_input_tokens": 0,
+          "output_tokens": 562,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 23,
+          "seconds": 35.296,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "fail",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "shaping",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "shaping"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 58549,
+          "cached_input_tokens": 47744,
+          "output_tokens": 684,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 22.407,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 1,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "skill-finder",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "skill-finder"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57169,
+          "cached_input_tokens": 51328,
+          "output_tokens": 412,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 15.318,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 6
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "skill-finder",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53646,
+          "cached_input_tokens": 49280,
+          "output_tokens": 234,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 12.991,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "skill-finder",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "skill-finder"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57283,
+          "cached_input_tokens": 46464,
+          "output_tokens": 442,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 16.108,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "sync",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "sync"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 65547,
+          "cached_input_tokens": 54400,
+          "output_tokens": 330,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 15.326,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "sync",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53589,
+          "cached_input_tokens": 35328,
+          "output_tokens": 231,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 12.341,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "sync",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 150.018,
+          "exit_code": null,
+          "timeout": true,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null,
+      "note": "Not used: execution stopped by the account usage limit."
+    },
+    {
+      "arm": "alpha",
+      "case": "system",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 150.008,
+          "exit_code": null,
+          "timeout": true,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "system",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 17706,
+          "cached_input_tokens": 13952,
+          "output_tokens": 278,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 12.323,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        },
+        {
+          "input_tokens": 35923,
+          "cached_input_tokens": 31488,
+          "output_tokens": 391,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 7.674,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        },
+        {
+          "input_tokens": 91633,
+          "cached_input_tokens": 86400,
+          "output_tokens": 816,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 16.807,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "system",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "sync",
+        "visualizing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 37646,
+          "cached_input_tokens": 13952,
+          "output_tokens": 443,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 17,
+          "seconds": 17.342,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        },
+        {
+          "input_tokens": 57157,
+          "cached_input_tokens": 32768,
+          "output_tokens": 568,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 17,
+          "seconds": 8.783,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        },
+        {
+          "input_tokens": 117001,
+          "cached_input_tokens": 90496,
+          "output_tokens": 1030,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 42,
+          "seconds": 16.68,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "alpha",
+      "case": "tdd",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "tdd"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 97711,
+          "cached_input_tokens": 76544,
+          "output_tokens": 607,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 27,
+          "seconds": 21.936,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "tdd",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 91999,
+          "cached_input_tokens": 85888,
+          "output_tokens": 694,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 13,
+          "seconds": 25.606,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "tdd",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "tdd"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 97602,
+          "cached_input_tokens": 90496,
+          "output_tokens": 592,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 40,
+          "seconds": 22.839,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "tidying",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "tidying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57014,
+          "cached_input_tokens": 37632,
+          "output_tokens": 319,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 13.781,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "tidying",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17708,
+          "cached_input_tokens": 13952,
+          "output_tokens": 67,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 5.84,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "tidying",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "tidying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 56975,
+          "cached_input_tokens": 51328,
+          "output_tokens": 333,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.724,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "tuning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "planning",
+        "tuning"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57144,
+          "cached_input_tokens": 51584,
+          "output_tokens": 395,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 16.052,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "tuning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53467,
+          "cached_input_tokens": 35328,
+          "output_tokens": 227,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.395,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "tuning",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "planning",
+        "tuning"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76268,
+          "cached_input_tokens": 70400,
+          "output_tokens": 439,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 17.959,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "verifying",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "verifying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 89725,
+          "cached_input_tokens": 67840,
+          "output_tokens": 394,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 18.83,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "verifying",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 71588,
+          "cached_input_tokens": 53120,
+          "output_tokens": 305,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.717,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "verifying",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "verifying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57112,
+          "cached_input_tokens": 51584,
+          "output_tokens": 405,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 16.702,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "vision",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "vision"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 34455,
+          "cached_input_tokens": 30464,
+          "output_tokens": 560,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 30,
+          "seconds": 45.238,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "vision",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 150.02,
+          "exit_code": null,
+          "timeout": true,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "vision",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "vision"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 41134,
+          "cached_input_tokens": 30464,
+          "output_tokens": 520,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 17.203,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 1
+    },
+    {
+      "arm": "alpha",
+      "case": "visualizing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 19.595,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "workspace routing discovery failed",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "clean",
+      "case": "visualizing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 29.127,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "workspace routing discovery failed",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "visualizing",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "visualizing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 41138,
+          "cached_input_tokens": 26880,
+          "output_tokens": 369,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.749,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "writing-skills",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "writing-skills"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 132768,
+          "cached_input_tokens": 86272,
+          "output_tokens": 1101,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 49,
+          "seconds": 33.109,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "writing-skills",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 125976,
+          "cached_input_tokens": 85504,
+          "output_tokens": 987,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 12,
+          "seconds": 31.248,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "writing-skills",
+      "repeat": 1,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "writing-skills"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 109780,
+          "cached_input_tokens": 91776,
+          "output_tokens": 1079,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 63,
+          "seconds": 34.633,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "committing",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "committing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 57038,
+          "cached_input_tokens": 51584,
+          "output_tokens": 294,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.426,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "committing",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 53639,
+          "cached_input_tokens": 49280,
+          "output_tokens": 159,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.288,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "executing",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "executing",
+        "verifying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 96744,
+          "cached_input_tokens": 85888,
+          "output_tokens": 464,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 18.696,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 6
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "executing",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 71943,
+          "cached_input_tokens": 67328,
+          "output_tokens": 279,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 15.492,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "groundwork",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "groundwork"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76694,
+          "cached_input_tokens": 70656,
+          "output_tokens": 582,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 20.902,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "groundwork",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 72500,
+          "cached_input_tokens": 67584,
+          "output_tokens": 556,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 23.696,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 6
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "orchestrating",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "orchestrating",
+        "reviewing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 2,
+        "input_tokens": 81266,
+        "cached_input_tokens": 78080,
+        "output_tokens": 540
+      },
+      "turns": [
+        {
+          "input_tokens": 137153,
+          "cached_input_tokens": 109568,
+          "output_tokens": 727,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 33.265,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "orchestrating",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [
+        "wait",
+        "wait"
+      ],
+      "child_usage_from_rollout": {
+        "threads": 2,
+        "input_tokens": 95385,
+        "cached_input_tokens": 91776,
+        "output_tokens": 629
+      },
+      "turns": [
+        {
+          "input_tokens": 164719,
+          "cached_input_tokens": 154496,
+          "output_tokens": 535,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 15,
+          "seconds": 27.425,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "planning",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "planning"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 56760,
+          "cached_input_tokens": 27904,
+          "output_tokens": 831,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 30.065,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "planning",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 35537,
+          "cached_input_tokens": 17536,
+          "output_tokens": 806,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 39,
+          "seconds": 29.492,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "vision",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "vision"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 37726,
+          "cached_input_tokens": 32512,
+          "output_tokens": 503,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 41,
+          "seconds": 17.72,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 1
+    },
+    {
+      "arm": "clean",
+      "case": "vision",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17711,
+          "cached_input_tokens": 0,
+          "output_tokens": 143,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 7.854,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "visualizing",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "visualizing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 37669,
+          "cached_input_tokens": 32512,
+          "output_tokens": 343,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 14.415,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "visualizing",
+      "repeat": 2,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 17712,
+          "cached_input_tokens": 0,
+          "output_tokens": 221,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.204,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "system",
+      "repeat": 3,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "shaping",
+        "sync"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 37598,
+          "cached_input_tokens": 32512,
+          "output_tokens": 457,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 16,
+          "seconds": 18.801,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        },
+        {
+          "input_tokens": 56895,
+          "cached_input_tokens": 51328,
+          "output_tokens": 585,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 16,
+          "seconds": 8.306,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        },
+        {
+          "input_tokens": 116795,
+          "cached_input_tokens": 103680,
+          "output_tokens": 1224,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 16,
+          "seconds": 21.666,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 3
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "clean",
+      "case": "system",
+      "repeat": 3,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 17706,
+          "cached_input_tokens": 13952,
+          "output_tokens": 298,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 11.438,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        },
+        {
+          "input_tokens": 35745,
+          "cached_input_tokens": 31488,
+          "output_tokens": 421,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 6.977,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        },
+        {
+          "input_tokens": 91096,
+          "cached_input_tokens": 85632,
+          "output_tokens": 911,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 19.593,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 2
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "optimized",
+      "case": "system",
+      "repeat": 3,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "sync",
+        "visualizing"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": 37639,
+          "cached_input_tokens": 32512,
+          "output_tokens": 415,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 9,
+          "seconds": 15.076,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        },
+        {
+          "input_tokens": 56923,
+          "cached_input_tokens": 51328,
+          "output_tokens": 549,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 9,
+          "seconds": 7.031,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 0
+        },
+        {
+          "input_tokens": 136949,
+          "cached_input_tokens": 110080,
+          "output_tokens": 1313,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 9,
+          "seconds": 23.713,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": true,
+      "quality": "pass",
+      "clarifications": 0,
+      "repeat_approvals": 0,
+      "approval_requests": 0
+    },
+    {
+      "arm": "alpha",
+      "case": "orchestrating",
+      "repeat": 4,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 3.832,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 3rd, 2026 2:29 AM.",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "orchestrating",
+      "repeat": 4,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [],
+      "collaboration_events": [],
+      "child_usage_from_rollout": {
+        "threads": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0
+      },
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 3.998,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 3rd, 2026 2:29 AM.",
+          "command_count": 0
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "alpha",
+      "case": "shaping",
+      "repeat": 4,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "shaping"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 37618,
+          "cached_input_tokens": 18560,
+          "output_tokens": 618,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 9,
+          "seconds": 18.368,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "shaping",
+      "repeat": 4,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "shaping"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 37653,
+          "cached_input_tokens": 27904,
+          "output_tokens": 665,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 15,
+          "seconds": 23.445,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 1
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "alpha",
+      "case": "verifying",
+      "repeat": 4,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "verifying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76419,
+          "cached_input_tokens": 56960,
+          "output_tokens": 451,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 26.235,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 5
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "verifying",
+      "repeat": 4,
+      "explicit": false,
+      "complete": true,
+      "observed_skill_reads": [
+        "verifying"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": 76316,
+          "cached_input_tokens": 32512,
+          "output_tokens": 419,
+          "cache_write_input_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "seconds": 17.231,
+          "exit_code": 0,
+          "timeout": false,
+          "failure": null,
+          "command_count": 4
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    },
+    {
+      "arm": "optimized",
+      "case": "sync",
+      "repeat": 5,
+      "explicit": false,
+      "complete": false,
+      "observed_skill_reads": [
+        "sync"
+      ],
+      "collaboration_events": [],
+      "child_usage_from_rollout": null,
+      "turns": [
+        {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "seconds": 7.84,
+          "exit_code": 1,
+          "timeout": false,
+          "failure": "You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 3rd, 2026 2:29 AM.",
+          "command_count": 2
+        }
+      ],
+      "selected": false,
+      "quality": null,
+      "clarifications": null,
+      "repeat_approvals": null,
+      "approval_requests": null
+    }
+  ]
+}

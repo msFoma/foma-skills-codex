@@ -17,3 +17,18 @@ result plus file snapshots, test execution and persisted decisions where
 applicable.
 
 See [evaluation](evaluation.md) for reproduction and measurement rules.
+
+## Result on 2026-12-02
+
+| Group | Observed |
+|---|---|
+| 21 positive prompts | 21/21 canonical skills were read at least once across the selected arms; 27 cases matched all three arms |
+| Negative controls | 4/4 answered without a skill read and matched the requested format |
+| System | Pass in all three arms: alternatives, preview, scoped revision, approved implementation, durable state |
+| New conversations | Cross-session and resume-state passed in all three arms |
+| Unavailable | `sync/optimized` stopped at the account usage limit; corrective rework has no feedback channel |
+
+Quality was manual and unblinded. The clean shaping answer failed because it
+developed one direction instead of alternatives. Every other selected answer met
+its rubric. Token and time totals are in
+[2026-12-02.md](../benchmarks/results/2026-12-02.md).

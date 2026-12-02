@@ -6,6 +6,21 @@ It starts each case in a fresh repository. The system case uses two scripted
 follow-ups in the same conversation, and the handoff case starts a separate
 conversation with only the saved project state.
 
+## Latest result
+
+The 2026-12-02 series measured `clean`, `alpha` and `optimized` on 27 matched
+cases. It found that Foma Alpha costs 20.3% more total tokens than clean and
+that the trial routing edits cost 6.1% more than Alpha with equal quality. The
+only measured quality win was shaping (clean developed one direction). The
+release keeps Alpha behavior plus the verified `verifying` edit. Full tables,
+quality findings and limitations are in
+[2026-12-02.md](../benchmarks/results/2026-12-02.md). The machine-readable matrix
+is [2026-12-02.json](../benchmarks/results/2026-12-02.json).
+
+This is a single repeat per case and arm, manually and unblinded. Do not cite it
+as a general token-saving result or as a substitute for a new series.
+
+
 ## Run
 
 Use separate disposable Codex profiles. Authenticate each profile using an
@@ -38,6 +53,17 @@ Use `--cases` to select cases. Use `--explicit` with a positive case and a plugi
 profile to exercise explicit routing separately. Keep every attempt and record
 CLI version, model, effort, revision, concurrency, failures and which cases were
 paired. Use multiple repeats before claiming a general improvement.
+
+Validate and aggregate a reviewed matrix with:
+
+```sh
+python3 benchmarks/analyze.py benchmarks/results/2026-12-02.json --check --markdown
+```
+
+The CLI `turn.completed.usage` counters are cumulative for the turn, including
+every model call made after a tool result. A skill read therefore appears as a
+step-sized increase, not as the size of the skill file. Cached input is a subset
+of input. Child usage is reported separately and added once to total cost.
 
 ## Score
 
