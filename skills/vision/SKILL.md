@@ -1,6 +1,6 @@
 ---
 name: vision
-description: Define a shared product vision, scope, user journey and observable acceptance criteria for a developed idea.
+description: Define and seek approval for a concrete target outcome when a developed idea needs agreement; not initial brainstorming.
 ---
 # Shared vision
-Use latest decisions, not the whole transcript. Describe audience, desired outcome, main journey, must-haves, exclusions, constraints and observable acceptance checks. Separate approved decisions, assumptions and unresolved questions. Use visualizing for visually dependent work; representative inputs and outputs suffice for nonvisual work. Seek explicit approval before substantial implementation. Revise only affected decisions; pass approved scope to sync. Approval of a mockup does not approve unspecified features.
+Use latest decisions. Show what the user will experience: main journey, must-haves, exclusions, constraints and observable acceptance checks. Separate approved items, proposals and open questions. If appearance or behavior is still uncertain, use visualizing to make the outcome tangible. Present one concise integrated proposal, then ask for approval of substantial scope once. A selected mockup is not approval of unspecified features. Revise only affected items. Pass approved decisions to sync if persistence is needed; proceed to planning only if execution is authorized by the user or already part of the task.
