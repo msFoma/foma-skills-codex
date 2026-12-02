@@ -32,6 +32,18 @@ with tempfile.TemporaryDirectory() as temp:
             config += [f'[plugins."{name}@{market}"]', "enabled = true"]
         (home / ".codex/config.toml").write_text("\n".join(config) + "\n")
         assert check(home / ".codex") == spec
+        # Manual skills can change model-visible context without changing plugin hashes.
+        for manual in (home / ".agents/skills", home / ".codex/skills"):
+            duplicate = manual / "shaping/SKILL.md"
+            duplicate.parent.mkdir(parents=True)
+            duplicate.write_text("unmanaged instructions")
+            try:
+                check(home / ".codex")
+            except RuntimeError:
+                pass
+            else:
+                raise AssertionError("Accepted unmanaged manual skill")
+            shutil.rmtree(manual)
         before = (home / "profile-spec.json").read_bytes()
         try:
             stage(home, mode, market)

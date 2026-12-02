@@ -43,7 +43,7 @@ CODEX_HOME="$scratch/lite/.codex" codex plugin add "foma-skills-lite@foma-eval-$
 
 Repeat for lite-rules and full with their own marketplace and package name.
 Clean/rules need no Foma activation. Verify actual model-visible skills via
-app-server; the hash guard checks source/cache/config only, not discovery.
+app-server; the hash guard checks source/cache/config and rejects manual skills in the staged home, but does not prove discovery or exclude host-wide settings.
 Do not assume CODEX_HOME isolates every host setting; inspect built-in plugins,
 personal instructions, marketplace names and cache before running.
 

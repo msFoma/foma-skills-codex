@@ -13,6 +13,10 @@ def hashes(directory):
 
 def check(profile):
     spec = json.loads((profile.parent / "profile-spec.json").read_text())
+    # A disposable profile must not discover unmanaged manual skills.
+    for directory in (profile.parent / ".agents/skills", profile / "skills"):
+        if directory.is_symlink() or any(directory.rglob("SKILL.md")):
+            raise RuntimeError(f"Unmanaged manual skills in isolated profile: {directory}")
     expected = spec["plugins"]
     market = spec["marketplace"]
     config_path = profile / "config.toml"
