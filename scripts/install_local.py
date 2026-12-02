@@ -2,6 +2,7 @@
 """Register the reviewed local package in a personal Codex marketplace."""
 import argparse
 import json
+import shlex
 import shutil
 import subprocess
 import sys
@@ -53,7 +54,7 @@ tmp = None
 try:
     target.mkdir()
     created = True
-    for name in ("skills", ".codex-plugin"):
+    for name in ("skills", ".codex-plugin", "docs"):
         shutil.copytree(ROOT / name, target / name)
     for name in ("plugin.json", "README.md"):
         shutil.copy2(ROOT / name, target / name)
@@ -69,5 +70,8 @@ except Exception:
         shutil.rmtree(target)
     raise
 print("Registered:", target)
-print("Restart Codex desktop, open Plugins, select the local marketplace and install the plugin.")
+selector = shlex.quote(f"{NAME}@{data['name']}")
+print(f"To activate in the user profile: codex plugin add {selector}")
+print("For a disposable --home, test activation against that home's Codex profile.")
+print("In ChatGPT desktop, refresh the app and open the local marketplace in Plugins.")
 print("Project AGENTS.md defaults are not installed automatically.")

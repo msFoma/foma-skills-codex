@@ -12,11 +12,15 @@ Vision-first, token-conscious workflows for Codex. Inspired by [Foma Skills](htt
 - Maintenance: tidying, skill-finder, writing-skills, tuning.
 - Communication: communicating.
 
-## Manual trial (macOS/Linux)
-Clone the repository, inspect the skill files, then copy selected directories from skills/ into ~/.agents/skills without overwriting existing skills. Start a new Codex session and invoke $shaping. For default communication and routing in a target project, merge relevant guidance from AGENTS.md into that project's existing instructions; never overwrite them.
-The plugin manifest is experimental. Do not install the same skills both manually and through the plugin.
+## Install as a local Codex plugin (macOS/Linux)
+Clone the repository and inspect its contents. Run `python3 scripts/install_local.py`
+to register the package in your personal marketplace. Then run the
+`codex plugin add` command printed by the installer to activate it.
+Open a new Codex session and select `foma-skills-codex:shaping` from the skills list.
+
+For a separate manual trial and verification steps, see [installation](docs/installation.md).
 
 See [workflow](docs/workflow.md) and [evaluation](docs/evaluation.md).
 
 ## Status
-All 21 canonical skill bodies inspected. Runtime installation, automatic trigger behavior, and token savings remain untested. Instructions guide behavior rather than enforce it mechanically.
+All 21 canonical skill bodies inspected. Local runtime discovery was verified for all 21 skills on macOS with Codex CLI 0.172.0 and the desktop-bundled 0.171.0-alpha.13.2. Automatic trigger behavior and token savings remain untested. Instructions guide behavior rather than enforce it mechanically.

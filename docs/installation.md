@@ -1,4 +1,13 @@
-# Manual installation trial
+# Installation
+
+## Install the plugin
+
+From a reviewed clone, run `python3 scripts/install_local.py`. This registers the
+package in the personal marketplace. Run the `codex plugin add` command printed
+by the installer to enable the registered plugin. In a new Codex session, check
+the skills list for the 21 entries prefixed with `foma-skills-codex:`.
+
+## Manual installation trial
 
 Use a fresh clone and inspect the contents before installing. The following commands are for macOS/Linux. They install only the canonical skill directories, skip existing names, and never run downloaded scripts automatically.
 
@@ -23,4 +32,4 @@ Open a new Codex session, inspect available skills, and explicitly invoke $shapi
 
 Test one project first if desired: replace the destination base with that project's .agents/skills. Do not install the same skill through multiple mechanisms.
 
-Plugin manifests are experimental and have not been tested with a live Codex client. Manual installation is the first trial path. To uninstall, remove only directories you installed and have not independently modified. Never remove the entire shared skills directory.
+To uninstall a manual trial, remove only directories you installed and have not independently modified. Never remove the entire shared skills directory.
