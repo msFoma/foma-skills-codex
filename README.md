@@ -1,11 +1,25 @@
-# Foma Skills for Codex
+# Foma Skills for Codex — v0.2.0 alpha
 
-Vision-first, token-conscious workflows for Codex. Version 0.1.0 — experimental.
+**Идея → прогрев → видение → визуализация → согласование → реализация → проверка.**
 
-**Идея → общее видение → демонстрация → согласование → реализация.**
+Vision-first, token-conscious workflows for Codex. Inspired by [Foma Skills](https://github.com/msFoma/foma-skills); this is a separate implementation, not a full port.
 
-Цель: сначала понять и развить замысел пользователя, показать предполагаемый результат и только после согласования переходить к существенным изменениям. Простые и однозначные задачи выполняются без церемоний.
+## Skills
+| Skill | Purpose |
+|---|---|
+| shaping | Develop the idea |
+| vision | Agree on the intended result |
+| visualizing | Demonstrate concepts before building |
+| sync | Preserve compact project state |
+| planning | Plan proportionately |
+| executing | Implement agreed scope |
+| orchestrating | Delegate selectively |
+| verifying | Verify acceptance criteria |
 
-Inspired by [Foma Skills](https://github.com/msFoma/foma-skills). This is a separate implementation for Codex.
+## Manual trial (macOS/Linux)
+Clone the repository, inspect the skill files, then copy individual skill directories into ~/.agents/skills. Avoid overwriting existing skills. Start a new Codex session and invoke $shaping. The plugin manifest is experimental; plugin installation has not been tested.
 
-Status: initial development; runtime behavior and token savings have not yet been measured.
+See [workflow](docs/workflow.md) and [evaluation](docs/evaluation.md).
+
+## Status
+Eight skill instructions and a draft plugin manifest. No runtime tests or measured token savings yet. Rules guide agent behavior; they are not hard enforcement. Full upstream migration remains pending.
