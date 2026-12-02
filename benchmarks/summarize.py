@@ -41,7 +41,7 @@ def evidence(result_path, names, profiles):
             item = event["item"]
             if item["type"] == "command_execution":
                 command = item["command"]
-                if "/foma-skills-codex/" in command and "SKILL.md" in command:
+                if re.search(r"/foma-skills-(?:codex|lite|extras|full)/", command) and "SKILL.md" in command:
                     output = item["aggregated_output"]
                     reads.update(name for name in names if re.search(rf"(?m)^name: {name}$", output))
             if "collab" in item["type"]:
@@ -65,6 +65,8 @@ def evidence(result_path, names, profiles):
         }
     return {
         **{key: run[key] for key in ("arm", "case", "repeat", "explicit")},
+        "respect_rules": run.get("respect_rules", False),
+        "lite_rules": run.get("lite_rules", False),
         "complete": len(attempts) == 1 + len(FOLLOWUPS.get(run["case"], ()))
         and all(turn["exit_code"] == 0 and turn["input_tokens"] is not None for turn in attempts),
         "observed_skill_reads": sorted(reads),

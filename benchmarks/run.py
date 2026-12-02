@@ -9,6 +9,7 @@ import subprocess
 import time
 
 from cases import CASES, FOLLOWUPS
+from profile_guard import check as check_staged_profile
 
 USAGE_FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens")
 
@@ -35,6 +36,8 @@ def snapshot(root):
 
 def check_profile(profile):
     """Catch marketplace-name collisions that silently replace the installed revision."""
+    if (profile.parent / "profile-spec.json").is_file():
+        return check_staged_profile(profile)
     source = profile / "plugins" / "foma-skills-codex" / "skills"
     bundles = list((profile / "plugins" / "cache").glob("*/foma-skills-codex/*/skills"))
     if not source.exists() and not bundles:
@@ -51,7 +54,7 @@ def events(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line]
 
 
-def run(root, arm, case, model, effort, repeat, explicit):
+def run(root, arm, case, model, effort, repeat, explicit, respect_rules=False, rules_arms=()):
     prompt, fixture, _ = CASES[case]
     profile = root / arm / ".codex"
     run_id = f"{repeat}-{case}-{arm}" + ("-explicit" if explicit else "")
@@ -63,6 +66,11 @@ def run(root, arm, case, model, effort, repeat, explicit):
         path = cwd / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body)
+    if arm in rules_arms:
+        guidance = cwd / "AGENTS.md"
+        existing = guidance.read_text() if guidance.exists() else ""
+        rules = (Path(__file__).resolve().parents[1] / "profiles/LITE_RULES.md").read_text()
+        guidance.write_text(existing.rstrip() + "\n\n" + rules)
     git(cwd, "init", "-q")
     for key, value in (("user.name", "Benchmark"), ("user.email", "benchmark@example.invalid"),
                        ("commit.gpgsign", "false"), ("core.hooksPath", "/dev/null")):
@@ -79,15 +87,25 @@ def run(root, arm, case, model, effort, repeat, explicit):
         (cwd / "notes.txt").write_text("Unrelated notes\n")
     if explicit:
         skill = {"resume-state": "sync"}.get(case, case)
-        prompt = f"Use the foma-skills-codex:{skill} skill for this request. " + prompt
+        spec_path = profile.parent / "profile-spec.json"
+        plugin = "foma-skills-codex"
+        if spec_path.is_file():
+            spec = json.loads(spec_path.read_text())
+            matches = [name for name, item in spec["plugins"].items() if skill in item["skills"]]
+            if len(matches) != 1:
+                raise ValueError(f"Explicit skill {skill} is not in this profile")
+            plugin = matches[0]
+        prompt = f"Use the {plugin}:{skill} skill for this request. " + prompt
 
     turns = []
     session = None
     for index, message in enumerate((prompt, *FOLLOWUPS.get(case, ())), 1):
-        command = ["codex", "-a", "never", "exec", "--ignore-rules", "--json",
+        command = ["codex", "-a", "never", "exec", "--json",
                    "-m", model, "-c", f'model_reasoning_effort="{effort}"',
                    "-c", 'sandbox_mode="workspace-write"',
                    "--disable", "remote_plugin", "--enable", "multi_agent_v2"]
+        if not respect_rules:
+            command.insert(command.index("exec") + 1, "--ignore-rules")
         if session and case != "cross-session":
             command.extend(["resume", session, message])
         else:
@@ -133,7 +151,8 @@ def run(root, arm, case, model, effort, repeat, explicit):
         if exit_code or timed_out or not completed:
             break
 
-    result = {"case": case, "arm": arm, "repeat": repeat, "explicit": explicit, "turns": turns,
+    result = {"case": case, "arm": arm, "repeat": repeat, "explicit": explicit, "respect_rules": respect_rules,
+              "lite_rules": arm in rules_arms, "turns": turns,
               "git_status": git(cwd, "status", "--short", env=env),
               "git_commits": int(git(cwd, "rev-list", "--count", f"{start_commit}..HEAD", env=env))}
     (output / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
@@ -150,7 +169,11 @@ def main():
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--explicit", action="store_true", help="Request skill use by name to test it directly")
+    parser.add_argument("--respect-rules", action="store_true", help="Omit --ignore-rules equally for every arm")
+    parser.add_argument("--rules-arms", nargs="*", default=[], help="Arms receiving the same opt-in Lite rules in fixture AGENTS.md")
     args = parser.parse_args()
+    if not set(args.rules_arms) <= set(args.arms) or (args.rules_arms and not args.respect_rules):
+        parser.error("--rules-arms requires --respect-rules and named arms from --arms")
     root = args.scratch.resolve()
     for arm in args.arms:
         check_profile(root / arm / ".codex")
@@ -160,7 +183,7 @@ def main():
             offset = (index + args.repeat - 1) % len(args.arms)
             for arm in args.arms[offset:] + args.arms[:offset]:
                 futures.append(pool.submit(run, root, arm, case, args.model, args.effort,
-                                           args.repeat, args.explicit))
+                                           args.repeat, args.explicit, args.respect_rules, args.rules_arms))
         for future in futures:
             future.result()
     for arm in args.arms:

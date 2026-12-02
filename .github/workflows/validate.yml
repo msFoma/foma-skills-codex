@@ -12,3 +12,5 @@ jobs:
       - run: python3 scripts/validate.py
       - run: python3 scripts/test_install.py
       - run: python3 benchmarks/analyze.py benchmarks/results/2026-12-02.json --check
+      - run: python3 scripts/test_profiles.py
+      - run: python3 -m compileall -q scripts benchmarks

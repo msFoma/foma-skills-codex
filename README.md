@@ -65,3 +65,7 @@ needs a fresh runtime series; the account usage limit stopped the post-release
 rerun.
 
 See [workflow](docs/workflow.md) and [test cases](docs/test-cases.md).
+
+## Experimental Lite profiles
+
+See [Lite experiment](docs/lite-experiment.md). The canonical 21-skill package stays unchanged; isolated 5-skill Lite and optional extras packages are staged separately for comparison. No measured Lite savings yet.
