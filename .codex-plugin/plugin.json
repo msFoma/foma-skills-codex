@@ -1,0 +1,12 @@
+{
+  "name": "foma-skills-codex",
+  "version": "0.2.0",
+  "description": "Vision-first development with compact context and selective delegation.",
+  "repository": "https://github.com/msFoma/foma-skills-codex",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Foma Skills for Codex",
+    "shortDescription": "Shape, visualize, agree, build and verify.",
+    "longDescription": "A lightweight workflow that prioritizes shared understanding and economical use of context before implementation."
+  }
+}
