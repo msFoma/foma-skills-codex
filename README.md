@@ -78,3 +78,7 @@ Built-in Codex plugins may overlap with these skills. The installer does not dis
 ---
 
 Inspired by [Foma Skills](https://github.com/msFoma/foma-skills). This is an independent compact adaptation for Codex, not a byte-for-byte port or a product affiliated with Nothing.
+
+## Adaptive · 0.6.0 experiment
+
+[Install and use Foma Adaptive](docs/adaptive.md). One project rules block plus an optional five-skill companion. No measured Adaptive token savings yet.

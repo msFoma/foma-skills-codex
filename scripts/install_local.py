@@ -8,15 +8,20 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+CORE = ("shaping", "vision", "visualizing", "sync", "verifying")
 NAME = "foma-skills-codex"
 MANAGED = ("skills", ".codex-plugin", "docs", "plugin.json", "README.md")
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--home", type=Path, default=Path.home(), help="Home directory; use a temporary home for tests")
 parser.add_argument("--update", action="store_true", help="Replace the managed files of an existing installation")
+parser.add_argument("--adaptive", action="store_true", help="Register the experimental five-skill Adaptive companion")
 args = parser.parse_args()
+if args.adaptive:
+    NAME = "foma-skills-adaptive"
 home = args.home.expanduser().resolve()
 target = home / ".codex/plugins" / NAME
 catalog = home / ".agents/plugins/marketplace.json"
@@ -27,6 +32,16 @@ entry = {
     "category": "Productivity",
 }
 subprocess.run([sys.executable, str(ROOT / "scripts/validate.py")], check=True)
+
+if args.adaptive:
+    config = home / ".codex/config.toml"
+    if config.exists():
+        enabled = tomllib.loads(config.read_text()).get("plugins", {})
+        conflicts = [key for key, value in enabled.items() if key.split("@")[0] in {
+            "foma-skills-codex", "foma-skills-lite", "foma-skills-full", "foma-skills-extras"
+        } and isinstance(value, dict) and value.get("enabled") is True]
+        if conflicts:
+            sys.exit("Disable or uninstall overlapping Foma plugins first: " + ", ".join(conflicts))
 
 if catalog.is_symlink() or target.is_symlink():
     sys.exit("Refusing to overwrite symlinks.")
@@ -51,7 +66,9 @@ if target.exists():
     if installed.get("name") != NAME:
         sys.exit("Existing directory is not this plugin; no files changed.")
 manual = home / ".agents/skills"
-overlap = [p.name for p in (ROOT / "skills").iterdir() if p.is_dir() and ((manual / p.name).exists() or (manual / p.name).is_symlink())]
+names = CORE if args.adaptive else tuple(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
+overlap = [name for name in names for directory in (manual, home / ".codex/skills")
+           if (directory / name).exists() or (directory / name).is_symlink()]
 if overlap:
     sys.exit("Manual skills with the same names exist: " + ", ".join(sorted(overlap)) + ". Resolve duplicates before installing.")
 if not existing:
@@ -65,6 +82,24 @@ tmp = None
 
 
 def copy_package(destination):
+    if args.adaptive:
+        for name in CORE:
+            shutil.copytree(ROOT / "skills" / name, destination / "skills" / name)
+        (destination / ".codex-plugin").mkdir()
+        (destination / "docs").mkdir()
+        description = "Adaptive Foma workflow with five optional specialist procedures."
+        portable = {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+                    "name": NAME, "version": "0.6.0-experiment", "description": description,
+                    "repository": "https://github.com/msFoma/foma-skills-codex"}
+        codex = {k: v for k, v in portable.items() if k != "$schema"}
+        codex.update(skills="./skills/", interface={"displayName": "Foma Adaptive",
+                     "shortDescription": description, "longDescription": description})
+        for path, data in ((destination / "plugin.json", portable),
+                           (destination / ".codex-plugin/plugin.json", codex)):
+            path.write_text(json.dumps(data, indent=2) + "\n")
+        shutil.copy2(ROOT / "profiles/ADAPTIVE_RULES.md", destination / "docs/ADAPTIVE_RULES.md")
+        shutil.copy2(ROOT / "docs/adaptive.md", destination / "README.md")
+        return
     for name in ("skills", ".codex-plugin", "docs"):
         shutil.copytree(ROOT / name, destination / name)
     for name in ("plugin.json", "README.md"):
@@ -119,3 +154,5 @@ print(f"To activate in the user profile: codex plugin add {selector}")
 print("For a disposable --home, test activation against that home's Codex profile.")
 print("In ChatGPT desktop, refresh the app and open the local marketplace in Plugins.")
 print("Project AGENTS.md defaults are not installed automatically.")
+if args.adaptive:
+    print("Enable the rules in the intended project with scripts/enable_adaptive.py --project PATH.")
